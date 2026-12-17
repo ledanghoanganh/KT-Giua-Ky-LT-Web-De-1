@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="72" rx="12" fill="#0f766e"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">BIÊN LAI CHUYỂN TIỀN ĐIỆN TỬ</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ccfbf1">Vietcombank Digibank · Giao dịch thành công</text>
+  <circle cx="574" cy="60" r="20" fill="#14b8a6"/>
+  <path d="M565 60 l6 6 l13 -13" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Số tiền thanh toán</text>
+  <text x="48" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#0f172a">12.500.000 VNĐ</text>
+  <line x1="48" y1="194" x2="592" y2="194" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Nội dung:</text>
+  <text x="190" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Đóng học phí HK1 năm học 2026-2027 - 24162006</text>
+  <text x="48" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Đơn vị thụ hưởng:</text>
+  <text x="190" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Trường ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)</text>
+  <text x="48" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Mã giao dịch:</text>
+  <text x="190" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f766e">VCB20261205001</text>
+  <text x="48" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">Thời gian:</text>
+  <text x="190" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">05/12/2026 · 09:42:18</text>
+  <rect x="48" y="348" width="544" height="44" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="64" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#065f46">Chứng từ hợp lệ · Đã lưu vào thư mục minh chứng web (/uploads/proofs/)</text>
+</svg>

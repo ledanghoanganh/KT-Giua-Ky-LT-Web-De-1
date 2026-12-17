@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" rx="18" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="72" rx="12" fill="#15803d"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">THÔNG BÁO NHẬN HỌC BỔNG</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#dcfce7">Biên nhận ghi có tài khoản · Học kỳ 1 (2026-2027)</text>
+  <text x="48" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#166534">Số tiền ghi có</text>
+  <text x="48" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#14532d">+ 4.500.000 VNĐ</text>
+  <line x1="48" y1="194" x2="592" y2="194" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#166534">Sinh viên nhận:</text>
+  <text x="210" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Lê Đặng Hoàng Anh (MSSV: 24162006)</text>
+  <text x="48" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#166534">Loại học bổng:</text>
+  <text x="210" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Học bổng Khuyến khích học tập loại Giỏi</text>
+  <text x="48" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#166534">Ngày ghi có:</text>
+  <text x="210" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">20/11/2026 · Tài khoản Vietcombank</text>
+  <rect x="48" y="340" width="544" height="44" rx="8" fill="#dcfce7" stroke="#86efac"/>
+  <text x="64" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#166534">Khoản thu đã đối soát · Tự động cộng vào số dư ví</text>
+</svg>

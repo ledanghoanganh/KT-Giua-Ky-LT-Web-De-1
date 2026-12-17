@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" rx="18" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="72" rx="12" fill="#6d28d9"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">HÓA ĐƠN MUA GIÁO TRÌNH &amp; TÀI LIỆU</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ede9fe">Nhà sách Kỹ thuật · Chứng từ chi tiêu học tập</text>
+  <text x="48" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5b21b6">Thành tiền</text>
+  <text x="48" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#0f172a">480.000 VNĐ</text>
+  <line x1="48" y1="194" x2="592" y2="194" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5b21b6">Sản phẩm:</text>
+  <text x="200" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Giáo trình Spring Boot 3 &amp; JPA Thực hành</text>
+  <text x="48" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5b21b6">Ngày mua:</text>
+  <text x="200" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">14/11/2026 · Ví tiền mặt</text>
+  <text x="48" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5b21b6">Số hóa đơn:</text>
+  <text x="200" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">HD-KT-2026-8841</text>
+  <rect x="48" y="340" width="544" height="44" rx="8" fill="#ede9fe" stroke="#c4b5fd"/>
+  <text x="64" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#5b21b6">Đã lưu hình minh chứng phục vụ thống kê tài chính</text>
+</svg>

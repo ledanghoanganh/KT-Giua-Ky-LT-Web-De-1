@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <rect width="640" height="420" rx="18" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="72" rx="12" fill="#c2410c"/>
+  <text x="48" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">HÓA ĐƠN TIỀN PHÒNG &amp; ĐIỆN NƯỚC</text>
+  <text x="48" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#ffedd5">Kỳ thanh toán tháng 12/2026 · Khu vực Thủ Đức</text>
+  <text x="48" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#78350f">Tổng cộng thanh toán</text>
+  <text x="48" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#0f172a">3.200.000 VNĐ</text>
+  <line x1="48" y1="194" x2="592" y2="194" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#78350f">Tiền thuê phòng:</text>
+  <text x="230" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">2.700.000 VNĐ</text>
+  <text x="48" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#78350f">Điện, nước &amp; dịch vụ:</text>
+  <text x="230" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">500.000 VNĐ</text>
+  <text x="48" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#78350f">Hình thức:</text>
+  <text x="230" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">Chuyển khoản MoMo · Mã GD: MOMO261202</text>
+  <rect x="48" y="340" width="544" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="64" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#92400e">Đã xác nhận thanh toán · Lưu trữ minh chứng cá nhân</text>
+</svg>
