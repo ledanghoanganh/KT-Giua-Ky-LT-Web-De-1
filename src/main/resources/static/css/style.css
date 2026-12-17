@@ -1,0 +1,653 @@
+:root {
+    /* Material Design 3 Color System — Editorial Slate, Terracotta & Alabaster Palette */
+    --md-sys-color-primary: #4e6a79;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #d3e1e8;
+    --md-sys-color-on-primary-container: #1c2c35;
+
+    --md-sys-color-secondary: #2b2d2f;
+    --md-sys-color-on-secondary: #f0ece2;
+    --md-sys-color-secondary-container: #e3ded2;
+    --md-sys-color-on-secondary-container: #2b2d2f;
+
+    --md-sys-color-tertiary: #a64b2a;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #f5ddd3;
+    --md-sys-color-on-tertiary-container: #4e1f0f;
+
+    --md-sys-color-error: #a64b2a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #f5ddd3;
+    --md-sys-color-on-error-container: #4e1f0f;
+
+    --md-sys-color-success: #2f6b55;
+    --md-sys-color-success-container: #d6eae1;
+    --md-sys-color-on-success-container: #133528;
+
+    --md-sys-color-warning: #9a6318;
+    --md-sys-color-warning-container: #f5e5c8;
+    --md-sys-color-on-warning-container: #3d2605;
+
+    /* Tonal Surface Hierarchy */
+    --md-sys-color-surface: #f0ece2;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f7f4ee;
+    --md-sys-color-surface-container: #e7e2d6;
+    --md-sys-color-surface-container-high: #ddd7c9;
+    --md-sys-color-surface-container-highest: #cfc9bb;
+
+    --md-sys-color-on-surface: #2b2d2f;
+    --md-sys-color-on-surface-variant: #5c6063;
+    --md-sys-color-outline: #a0a0a0;
+    --md-sys-color-outline-variant: #d3cec3;
+
+    /* Shape & Motion Tokens */
+    --md-sys-shape-small: 8px;
+    --md-sys-shape-medium: 12px;
+    --md-sys-shape-large: 20px;
+    --md-sys-shape-xl: 28px;
+    --md-sys-shape-pill: 9999px;
+
+    --md-sys-elevation-1: 0 1px 2px rgba(43, 45, 47, 0.06), 0 1px 3px 1px rgba(43, 45, 47, 0.04);
+    --md-sys-elevation-2: 0 2px 6px 2px rgba(43, 45, 47, 0.07), 0 1px 2px rgba(43, 45, 47, 0.05);
+    --md-sys-elevation-3: 0 4px 12px 3px rgba(43, 45, 47, 0.1), 0 1px 3px rgba(43, 45, 47, 0.06);
+
+    --md-sys-motion-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-duration: 220ms;
+    --header-height: 76px;
+}
+
+html {
+    min-height: 100%;
+    scroll-padding-top: 84px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Harmonize Bootstrap Semantic Utilities with Palette */
+.text-primary {
+    color: var(--md-sys-color-primary) !important;
+}
+
+.text-success {
+    color: var(--md-sys-color-success) !important;
+}
+
+.text-danger {
+    color: var(--md-sys-color-error) !important;
+}
+
+.text-muted,
+.text-secondary {
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+.bg-danger {
+    background-color: var(--md-sys-color-error) !important;
+}
+
+code {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-primary);
+    padding: 0.18rem 0.45rem;
+    border-radius: 6px;
+    font-size: 0.86em;
+    font-weight: 600;
+}
+
+/* Visible Keyboard Focus (WCAG 2.2 AA) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible,
+.page-link:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary) !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 4px rgba(78, 106, 121, 0.22) !important;
+}
+
+.material-symbols-rounded {
+    font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+    font-size: 20px;
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+}
+
+.m3-icon-filled {
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+.m3-num {
+    font-variant-numeric: tabular-nums;
+}
+
+.m3-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-tertiary);
+}
+
+/* Top App Bar (M3 Tonal Sticky Bar with Terracotta Accent) */
+.m3-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: var(--header-height);
+    background-color: var(--md-sys-color-surface-container-low);
+    border-top: 3px solid var(--md-sys-color-tertiary);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    backdrop-filter: blur(8px);
+}
+
+.m3-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--md-sys-color-secondary);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+}
+
+.m3-brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background-color: var(--md-sys-color-secondary);
+    color: var(--md-sys-color-on-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.m3-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--md-sys-shape-pill);
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background-color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.m3-nav-pill:hover {
+    background-color: rgba(78, 106, 121, 0.1);
+    color: var(--md-sys-color-on-surface);
+}
+
+.m3-nav-pill.active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.35rem 1rem 0.35rem 0.45rem;
+    border-radius: var(--md-sys-shape-pill);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    transition: background-color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.m3-user-chip:hover,
+.m3-user-chip.active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    border-color: transparent;
+}
+
+.m3-avatar-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--md-sys-shape-pill);
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* M3 Cards & Surfaces */
+.m3-card {
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-large);
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.m3-card-tonal {
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-large);
+}
+
+.m3-kpi-card {
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 24px;
+    padding: 1.35rem;
+    height: 100%;
+    box-shadow: var(--md-sys-elevation-1);
+    transition: transform var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                box-shadow var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.m3-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--md-sys-elevation-2);
+}
+
+.m3-icon-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.m3-icon-primary {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-icon-success {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.m3-icon-error {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.m3-icon-tertiary {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-icon-warning {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+/* Expressive M3 Editorial Hero */
+.m3-hero {
+    background: radial-gradient(circle at 92% 14%, rgba(166, 75, 42, 0.14) 0%, transparent 42%),
+                linear-gradient(135deg, #f7f4ee 0%, #e7e2d6 52%, #d3e1e8 100%);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-xl);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    color: var(--md-sys-color-on-surface);
+}
+
+.m3-auth-card {
+    max-width: 480px;
+    margin: 1.25rem auto;
+    border-radius: var(--md-sys-shape-xl);
+}
+
+.m3-auth-card-wide {
+    max-width: 600px;
+    margin: 1.25rem auto;
+    border-radius: var(--md-sys-shape-xl);
+}
+
+/* M3 Buttons & Extended FAB */
+.m3-btn-filled,
+.m3-btn-tonal,
+.m3-btn-outlined,
+.m3-btn-text,
+.m3-btn-danger-tonal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 1.35rem;
+    border-radius: var(--md-sys-shape-pill);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                box-shadow var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                transform var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.m3-btn-filled {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+}
+
+.m3-btn-filled:hover {
+    background-color: #3e5663;
+    color: var(--md-sys-color-on-primary);
+    box-shadow: var(--md-sys-elevation-1);
+}
+
+.m3-btn-tonal {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-btn-tonal:hover {
+    background-color: #c1d4df;
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.m3-btn-outlined {
+    background-color: transparent;
+    border-color: var(--md-sys-color-outline);
+    color: var(--md-sys-color-secondary);
+}
+
+.m3-btn-outlined:hover {
+    background-color: rgba(78, 106, 121, 0.1);
+    color: var(--md-sys-color-secondary);
+}
+
+.m3-btn-text {
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    padding: 0.5rem 0.9rem;
+}
+
+.m3-btn-text:hover {
+    background-color: rgba(78, 106, 121, 0.1);
+    color: var(--md-sys-color-primary);
+}
+
+.m3-btn-danger-tonal {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.m3-btn-danger-tonal:hover {
+    background-color: #ecc9bb;
+    color: var(--md-sys-color-on-error-container);
+}
+
+.m3-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.65rem 1.35rem;
+    border-radius: 16px;
+    background-color: var(--md-sys-color-tertiary);
+    color: var(--md-sys-color-on-tertiary);
+    font-weight: 700;
+    font-size: 0.94rem;
+    text-decoration: none;
+    box-shadow: var(--md-sys-elevation-2);
+    transition: box-shadow var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                transform var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                background-color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.m3-fab:hover {
+    background-color: #8c3d21;
+    color: var(--md-sys-color-on-tertiary);
+    box-shadow: var(--md-sys-elevation-3);
+    transform: translateY(-1px);
+}
+
+.m3-btn-sm {
+    min-height: 36px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.83rem;
+}
+
+/* M3 Filter Chips */
+.m3-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--md-sys-shape-small);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.m3-chip:hover {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+}
+
+.m3-chip.active {
+    background-color: var(--md-sys-color-tertiary);
+    color: var(--md-sys-color-on-tertiary);
+    border-color: transparent;
+}
+
+/* M3 Tonal Badges */
+.badge {
+    border-radius: var(--md-sys-shape-pill);
+    padding: 0.42em 0.85em;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+}
+
+.badge.bg-success-subtle {
+    background-color: var(--md-sys-color-success-container) !important;
+    color: var(--md-sys-color-on-success-container) !important;
+}
+
+.badge.bg-danger-subtle {
+    background-color: var(--md-sys-color-error-container) !important;
+    color: var(--md-sys-color-on-error-container) !important;
+}
+
+.badge.bg-warning-subtle {
+    background-color: var(--md-sys-color-warning-container) !important;
+    color: var(--md-sys-color-on-warning-container) !important;
+}
+
+.badge.bg-info-subtle,
+.badge.bg-primary-subtle {
+    background-color: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+}
+
+.badge.bg-secondary-subtle {
+    background-color: var(--md-sys-color-surface-container-high) !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+/* M3 Outlined Form Controls */
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: var(--md-sys-shape-medium);
+    border: 1px solid var(--md-sys-color-outline);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    padding: 0.55rem 0.9rem;
+    transition: border-color var(--md-sys-motion-duration) var(--md-sys-motion-emphasized),
+                box-shadow var(--md-sys-motion-duration) var(--md-sys-motion-emphasized);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 2px rgba(78, 106, 121, 0.22);
+}
+
+.form-select-sm,
+.form-control-sm {
+    min-height: 36px;
+    border-radius: 10px;
+}
+
+/* M3 Linear Progress */
+.m3-progress {
+    height: 8px;
+    border-radius: var(--md-sys-shape-pill);
+    background-color: var(--md-sys-color-surface-container-highest);
+    overflow: hidden;
+}
+
+.m3-progress-bar-primary {
+    background-color: var(--md-sys-color-primary);
+    border-radius: var(--md-sys-shape-pill);
+}
+
+/* M3 Tables */
+.m3-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--md-sys-color-surface-container-low);
+    margin-bottom: 0;
+}
+
+.m3-table thead th {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    padding: 0.85rem 0.9rem;
+}
+
+.m3-table tbody td {
+    padding: 0.9rem;
+    border-bottom: 1px solid var(--md-sys-color-surface-container-high);
+}
+
+.m3-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* M3 Pagination */
+.m3-pagination {
+    gap: 0.4rem;
+}
+
+.m3-pagination .page-link {
+    min-width: 40px;
+    height: 40px;
+    border-radius: var(--md-sys-shape-pill) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+}
+
+.m3-pagination .page-item.active .page-link {
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+}
+
+.m3-pagination .page-item.disabled .page-link {
+    opacity: 0.45;
+}
+
+/* Proof Image Frame */
+.m3-proof-frame {
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 2px dashed var(--md-sys-color-outline);
+    border-radius: 18px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.m3-proof-img {
+    max-height: 380px;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: var(--md-sys-color-surface-container-lowest);
+}
+
+.m3-color-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    border: 1px solid rgba(43, 45, 47, 0.2);
+}
+
+/* M3 Tonal Alerts */
+.alert {
+    border: none;
+    border-radius: 16px;
+    padding: 0.9rem 1.15rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+}
+
+.alert-danger {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+}
+
+.alert-warning {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+}
+
+/* M3 Footer */
+.m3-footer {
+    background-color: var(--md-sys-color-surface-container-low);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        transform: none !important;
+    }
+}

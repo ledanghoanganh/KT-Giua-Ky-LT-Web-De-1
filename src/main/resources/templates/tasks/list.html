@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title>Quản lý Nhiệm vụ Tài chính</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="m3-eyebrow mb-1">Sản phẩm &amp; Giao dịch</div>
+            <h2 class="fw-bold mb-1">Nhiệm vụ Tài chính (Tasks)</h2>
+            <p class="text-muted mb-0">
+                Tổng cộng <strong class="m3-num" th:text="${taskPage.totalElements}">0</strong> nhiệm vụ · Tìm kiếm, lọc và quản lý minh chứng
+            </p>
+        </div>
+        <a class="m3-fab" th:href="@{/tasks/new}">
+            <span class="material-symbols-rounded" aria-hidden="true">add</span>
+            <span>Tạo nhiệm vụ mới</span>
+        </a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <!-- Search & Filters -->
+    <div class="m3-card-tonal p-3 mb-4">
+        <form class="row g-2 align-items-end" method="get" th:action="@{/tasks}">
+            <div class="col-md-3">
+                <label for="taskSearchKeyword" class="form-label small fw-semibold mb-1">Từ khóa</label>
+                <input id="taskSearchKeyword" type="text" class="form-control" name="keyword" th:value="${keyword}" placeholder="Tên, mã nhiệm vụ...">
+            </div>
+            <div class="col-md-2">
+                <label for="taskSearchCat" class="form-label small fw-semibold mb-1">Danh mục</label>
+                <select id="taskSearchCat" class="form-select" name="categoryId">
+                    <option value="">Tất cả</option>
+                    <option th:each="c : ${categories}"
+                            th:value="${c.categoryId}"
+                            th:text="${c.categoryName}"
+                            th:selected="${categoryId != null and categoryId == c.categoryId}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="taskSearchStatus" class="form-label small fw-semibold mb-1">Trạng thái</label>
+                <select id="taskSearchStatus" class="form-select" name="status">
+                    <option value="">Tất cả</option>
+                    <option th:each="s : ${statuses}"
+                            th:value="${s.name()}"
+                            th:text="${s.label}"
+                            th:selected="${status != null and status == s}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="taskSearchFlow" class="form-label small fw-semibold mb-1">Loại dòng tiền</label>
+                <select id="taskSearchFlow" class="form-select" name="flowType">
+                    <option value="">Tất cả</option>
+                    <option th:each="f : ${flowTypes}"
+                            th:value="${f.name()}"
+                            th:text="${f.label}"
+                            th:selected="${flowType != null and flowType == f}"></option>
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="m3-btn-filled flex-grow-1">
+                    <span class="material-symbols-rounded" aria-hidden="true">search</span>
+                    <span>Tìm kiếm</span>
+                </button>
+                <a class="m3-btn-text" th:href="@{/tasks}">Đặt lại</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Table -->
+    <div class="m3-card p-3">
+        <div class="table-responsive">
+            <table class="table m3-table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tiêu đề nhiệm vụ</th>
+                    <th>Danh mục</th>
+                    <th>Ngày hạn</th>
+                    <th class="text-end">Số tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Minh chứng</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${taskPage.content}">
+                    <td><code th:text="${t.taskCode}"></code></td>
+                    <td>
+                        <a class="fw-semibold text-decoration-none"
+                           style="color: var(--md-sys-color-on-surface);"
+                           th:href="@{/tasks/{id}(id=${t.taskId})}"
+                           th:text="${t.title}"></a>
+                        <div class="small text-muted" th:if="${t.wallet != null}" th:text="${t.wallet.walletName}"></div>
+                    </td>
+                    <td>
+                        <span class="m3-color-dot me-1" th:style="'background:' + ${t.category.colorHex}"></span>
+                        <span th:text="${t.category.categoryName}"></span>
+                    </td>
+                    <td class="m3-num" th:text="${#temporals.format(t.dueDate, 'dd/MM/yyyy')}"></td>
+                    <td class="text-end fw-bold m3-num"
+                        th:classappend="${t.transactionType.name() == 'INCOME' ? 'text-success' : 'text-danger'}"
+                        th:text="(${t.transactionType.name() == 'INCOME' ? '+ ' : '- '}) + ${#numbers.formatDecimal(t.amount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                    <td><span class="badge" th:classappend="${t.status.badgeClass}" th:text="${t.status.label}"></span></td>
+                    <td>
+                        <a th:if="${t.proofImagePath != null}" th:href="@{/tasks/{id}(id=${t.taskId})}"
+                           class="badge bg-success-subtle text-decoration-none">
+                            <span class="material-symbols-rounded" style="font-size: 14px;" aria-hidden="true">image</span>
+                            <span>Xem ảnh</span>
+                        </a>
+                        <span class="text-muted small" th:if="${t.proofImagePath == null}">Chưa tải lên</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a class="m3-btn-tonal m3-btn-sm" th:href="@{/tasks/{id}(id=${t.taskId})}">Xem</a>
+                        <a class="m3-btn-outlined m3-btn-sm" th:href="@{/tasks/{id}/edit(id=${t.taskId})}">Sửa</a>
+                        <form class="d-inline" method="post" th:action="@{/tasks/{id}/delete(id=${t.taskId})}"
+                              onsubmit="return confirm('Bạn chắc chắn muốn xóa nhiệm vụ này?');">
+                            <button type="submit" class="m3-btn-danger-tonal m3-btn-sm">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${taskPage.empty}">
+                    <td colspan="8" class="text-center text-muted py-4">Không tìm thấy nhiệm vụ nào phù hợp.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <nav class="mt-4 d-flex justify-content-center" th:if="${taskPage.totalPages > 1}" aria-label="Phân trang nhiệm vụ">
+        <ul class="pagination m3-pagination">
+            <li class="page-item" th:classappend="${taskPage.first ? 'disabled' : ''}">
+                <a class="page-link"
+                   th:href="@{/tasks(page=${taskPage.number - 1}, keyword=${keyword}, categoryId=${categoryId}, status=${status}, flowType=${flowType}, startDate=${startDate}, endDate=${endDate})}">‹</a>
+            </li>
+            <li class="page-item"
+                th:each="p : ${#numbers.sequence(0, taskPage.totalPages - 1)}"
+                th:classappend="${p == taskPage.number ? 'active' : ''}">
+                <a class="page-link m3-num"
+                   th:href="@{/tasks(page=${p}, keyword=${keyword}, categoryId=${categoryId}, status=${status}, flowType=${flowType}, startDate=${startDate}, endDate=${endDate})}"
+                   th:text="${p + 1}"></a>
+            </li>
+            <li class="page-item" th:classappend="${taskPage.last ? 'disabled' : ''}">
+                <a class="page-link"
+                   th:href="@{/tasks(page=${taskPage.number + 1}, keyword=${keyword}, categoryId=${categoryId}, status=${status}, flowType=${flowType}, startDate=${startDate}, endDate=${endDate})}">›</a>
+            </li>
+        </ul>
+    </nav>
+</main>
+</body>
+</html>

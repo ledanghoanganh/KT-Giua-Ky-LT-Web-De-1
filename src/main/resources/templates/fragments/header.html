@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+    <nav class="navbar navbar-expand-lg m3-topbar" aria-label="Điều hướng chính">
+        <div class="container py-2">
+            <a class="m3-brand" th:href="@{/}">
+                <span class="m3-brand-mark" aria-hidden="true">₫</span>
+                <span>AnhFinManage</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+                <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1">
+                    <li class="nav-item">
+                        <a class="m3-nav-pill"
+                           th:classappend="${currentPath == '/' or currentPath.startsWith('/dashboard') ? 'active' : ''}"
+                           th:href="@{/}">
+                            <span class="material-symbols-rounded" aria-hidden="true">home</span>
+                            <span>Trang Chủ</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="m3-nav-pill"
+                           th:classappend="${currentPath.startsWith('/tasks') ? 'active' : ''}"
+                           th:href="@{/tasks}">
+                            <span class="material-symbols-rounded" aria-hidden="true">inventory_2</span>
+                            <span>Sản phẩm</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" th:if="${session.currentUser != null}">
+                        <a class="m3-nav-pill"
+                           th:classappend="${currentPath.startsWith('/categories') ? 'active' : ''}"
+                           th:href="@{/categories}">
+                            <span class="material-symbols-rounded" aria-hidden="true">category</span>
+                            <span>Danh mục</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <li class="nav-item" th:if="${session.currentUser == null}">
+                        <a class="m3-nav-pill"
+                           th:classappend="${currentPath.startsWith('/login') ? 'active' : ''}"
+                           th:href="@{/login}">
+                            <span class="material-symbols-rounded" aria-hidden="true">login</span>
+                            <span>Đăng nhập</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" th:if="${session.currentUser == null}">
+                        <a class="m3-btn-filled m3-btn-sm" th:href="@{/register}">
+                            <span class="material-symbols-rounded" aria-hidden="true">person_add</span>
+                            <span>Đăng ký</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" th:if="${session.currentUser != null}">
+                        <a class="m3-user-chip"
+                           th:classappend="${currentPath.startsWith('/profile') ? 'active' : ''}"
+                           th:href="@{/profile}">
+                            <span class="m3-avatar-dot" aria-hidden="true">
+                                <span class="material-symbols-rounded m3-icon-filled" style="font-size: 18px;">person</span>
+                            </span>
+                            <span th:text="${session.currentUser.fullName}">Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" th:if="${session.currentUser != null}">
+                        <a class="m3-btn-outlined m3-btn-sm" th:href="@{/logout}">
+                            <span class="material-symbols-rounded" aria-hidden="true">logout</span>
+                            <span>Đăng xuất</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

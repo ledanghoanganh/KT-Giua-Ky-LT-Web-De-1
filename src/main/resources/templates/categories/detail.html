@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title th:text="${category.categoryName}">Chi tiết danh mục</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <a class="m3-btn-text" th:href="@{/categories}">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+            <span>Quay lại danh sách danh mục</span>
+        </a>
+        <a class="m3-btn-outlined m3-btn-sm" th:href="@{/categories/{id}/edit(id=${category.categoryId})}">
+            <span class="material-symbols-rounded" aria-hidden="true">edit</span>
+            <span>Sửa danh mục</span>
+        </a>
+    </div>
+
+    <div class="m3-card p-4 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+            <span class="m3-color-dot" style="width: 22px; height: 22px;" th:style="'background:' + ${category.colorHex}"></span>
+            <h2 class="fw-bold mb-0" th:text="${category.categoryName}"></h2>
+            <code th:text="${category.categoryCode}"></code>
+            <span class="badge" th:classappend="${category.flowType.badgeClass}" th:text="${category.flowType.label}"></span>
+        </div>
+        <p class="text-muted mb-2" th:text="${category.description}"></p>
+        <div class="small text-muted">
+            Định mức ngân sách: <strong class="text-dark m3-num" th:text="${#numbers.formatDecimal(category.budgetAllocation, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></strong>
+        </div>
+    </div>
+
+    <div class="m3-card p-4">
+        <h5 class="fw-bold mb-3">Các nhiệm vụ thuộc danh mục này</h5>
+        <div class="table-responsive">
+            <table class="table m3-table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tiêu đề</th>
+                    <th>Ngày hạn</th>
+                    <th class="text-end">Số tiền</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Chi tiết</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${tasks}">
+                    <td><code th:text="${t.taskCode}"></code></td>
+                    <td class="fw-semibold" th:text="${t.title}"></td>
+                    <td class="m3-num" th:text="${#temporals.format(t.dueDate, 'dd/MM/yyyy')}"></td>
+                    <td class="text-end fw-bold m3-num" th:text="${#numbers.formatDecimal(t.amount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                    <td><span class="badge" th:classappend="${t.status.badgeClass}" th:text="${t.status.label}"></span></td>
+                    <td class="text-end"><a class="m3-btn-tonal m3-btn-sm" th:href="@{/tasks/{id}(id=${t.taskId})}">Xem</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(tasks)}">
+                    <td colspan="6" class="text-center text-muted py-4">Chưa có nhiệm vụ nào trong danh mục này.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

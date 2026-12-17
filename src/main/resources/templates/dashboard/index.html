@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title>Dashboard Tài chính</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="m3-eyebrow mb-1">Tổng quan tài chính</div>
+            <h2 class="fw-bold mb-1">Dashboard Tài chính Cá nhân</h2>
+            <p class="text-muted mb-0">
+                Xin chào <strong th:text="${session.currentUser.fullName}">User</strong> · Theo dõi thu chi, ví tiền và tiến độ nhiệm vụ
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="m3-fab" th:href="@{/tasks/new}">
+                <span class="material-symbols-rounded" aria-hidden="true">add</span>
+                <span>Thêm nhiệm vụ</span>
+            </a>
+            <a class="m3-btn-tonal" th:href="@{/categories}">
+                <span class="material-symbols-rounded" aria-hidden="true">category</span>
+                <span>Danh mục</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="alert alert-warning" th:if="${filterError}" th:text="${filterError}"></div>
+
+    <!-- Date Range Filter (Câu 3) -->
+    <div class="m3-card-tonal p-3 mb-4">
+        <form class="row g-2 align-items-end" method="get" th:action="@{/dashboard}">
+            <div class="col-md-3">
+                <label for="dashStartDate" class="form-label small fw-semibold mb-1">Từ ngày (Start Date)</label>
+                <input id="dashStartDate" type="date" class="form-control" name="startDate" th:value="${startDate}">
+            </div>
+            <div class="col-md-3">
+                <label for="dashEndDate" class="form-label small fw-semibold mb-1">Đến ngày (End Date)</label>
+                <input id="dashEndDate" type="date" class="form-control" name="endDate" th:value="${endDate}">
+            </div>
+            <div class="col-md-6 d-flex flex-wrap align-items-center gap-2">
+                <button type="submit" class="m3-btn-filled">
+                    <span class="material-symbols-rounded" aria-hidden="true">filter_alt</span>
+                    <span>Lọc dữ liệu</span>
+                </button>
+                <a class="m3-btn-text" th:href="@{/dashboard}">Đặt lại</a>
+                <a class="m3-chip"
+                   th:classappend="${startDate != null and endDate != null and startDate.toString() == '2026-12-01' and endDate.toString() == '2026-12-31' ? 'active' : ''}"
+                   th:href="@{/dashboard(startDate='2026-12-01', endDate='2026-12-31')}">Tháng 12/2026</a>
+                <a class="m3-chip"
+                   th:classappend="${startDate != null and endDate != null and startDate.toString() == '2026-10-01' and endDate.toString() == '2026-12-31' ? 'active' : ''}"
+                   th:href="@{/dashboard(startDate='2026-10-01', endDate='2026-12-31')}">Quý 4/2026</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="m3-kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">TỔNG THU NHẬP</span>
+                    <span class="m3-icon-badge m3-icon-success" aria-hidden="true">
+                        <span class="material-symbols-rounded">south_west</span>
+                    </span>
+                </div>
+                <h3 class="fw-bold text-success mb-1 m3-num"
+                    th:text="${#numbers.formatDecimal(summary.totalIncome, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</h3>
+                <small class="text-muted">Trong khoảng thời gian đã chọn</small>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="m3-kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">TỔNG CHI TIÊU</span>
+                    <span class="m3-icon-badge m3-icon-error" aria-hidden="true">
+                        <span class="material-symbols-rounded">north_east</span>
+                    </span>
+                </div>
+                <h3 class="fw-bold text-danger mb-2 m3-num"
+                    th:text="${#numbers.formatDecimal(summary.totalExpense, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</h3>
+                <div class="m3-progress mb-1">
+                    <div class="progress-bar"
+                         th:classappend="${summary.budgetUsagePercent > 100 ? 'bg-danger' : 'm3-progress-bar-primary'}"
+                         role="progressbar"
+                         th:style="'width:' + ${summary.budgetUsagePercent > 100 ? 100 : summary.budgetUsagePercent} + '%'"></div>
+                </div>
+                <small class="text-muted m3-num"
+                       th:text="'Đã dùng ' + ${summary.budgetUsagePercent} + '% hạn mức (' + ${#numbers.formatDecimal(summary.monthlyBudgetLimit, 0, 'COMMA', 0, 'POINT')} + ' đ)'"></small>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="m3-kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">CHÊNH LỆCH THU - CHI</span>
+                    <span class="m3-icon-badge m3-icon-tertiary" aria-hidden="true">
+                        <span class="material-symbols-rounded">account_balance_wallet</span>
+                    </span>
+                </div>
+                <h3 class="fw-bold mb-1 m3-num"
+                    th:classappend="${summary.netBalance.signum() >= 0 ? 'text-primary' : 'text-danger'}"
+                    th:text="${#numbers.formatDecimal(summary.netBalance, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</h3>
+                <small class="text-muted m3-num"
+                       th:text="'Tổng số dư các ví: ' + ${#numbers.formatDecimal(summary.totalWalletBalance, 0, 'COMMA', 0, 'POINT')} + ' đ'"></small>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="m3-kpi-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">NHIỆM VỤ TÀI CHÍNH</span>
+                    <span class="m3-icon-badge m3-icon-warning" aria-hidden="true">
+                        <span class="material-symbols-rounded">task_alt</span>
+                    </span>
+                </div>
+                <h3 class="fw-bold mb-1 m3-num" th:text="${summary.totalTasks} + ' nhiệm vụ'">0</h3>
+                <small class="text-muted m3-num"
+                       th:text="${summary.completedTasks} + ' hoàn thành · ' + ${summary.overdueTasks} + ' quá hạn · ' + ${summary.tasksWithProofCount} + ' có minh chứng'"></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-5">
+            <div class="m3-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Cơ cấu chi tiêu theo danh mục</h5>
+                <div th:if="${#lists.isEmpty(summary.expenseCategoryStats)}" class="text-center text-muted py-5">
+                    Chưa có dữ liệu chi tiêu trong khoảng ngày đã chọn.
+                </div>
+                <div th:unless="${#lists.isEmpty(summary.expenseCategoryStats)}" style="position: relative; height: 260px;">
+                    <canvas id="expenseDoughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="m3-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Thống kê giá trị theo danh mục</h5>
+                <div th:if="${#lists.isEmpty(summary.categoryStats)}" class="text-center text-muted py-5">
+                    Chưa có dữ liệu danh mục trong khoảng ngày đã chọn.
+                </div>
+                <div th:unless="${#lists.isEmpty(summary.categoryStats)}" style="position: relative; height: 260px;">
+                    <canvas id="categoryBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallets & Category Breakdown -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+            <div class="m3-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Số dư ví cá nhân</h5>
+                <div class="d-flex flex-column gap-2">
+                    <div class="m3-card-tonal p-3 d-flex justify-content-between align-items-center"
+                         th:each="w : ${summary.walletSummaries}">
+                        <div>
+                            <div class="fw-semibold" th:text="${w.walletName}"></div>
+                            <small class="text-muted" th:text="${w.walletType}"></small>
+                        </div>
+                        <span class="fw-bold m3-num"
+                              th:text="${#numbers.formatDecimal(w.currentBalance, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="m3-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Thống kê chi tiết theo Category</h5>
+                <div class="table-responsive">
+                    <table class="table m3-table align-middle">
+                        <thead>
+                        <tr>
+                            <th>Danh mục</th>
+                            <th>Loại</th>
+                            <th class="text-center">Số nhiệm vụ</th>
+                            <th class="text-end">Tổng tiền</th>
+                            <th class="text-end">Định mức</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="cs : ${summary.categoryStats}">
+                            <td>
+                                <span class="m3-color-dot me-2" th:style="'background:' + ${cs.colorHex}"></span>
+                                <a class="fw-semibold text-decoration-none"
+                                   style="color: var(--md-sys-color-on-surface);"
+                                   th:href="@{/categories/{id}(id=${cs.categoryId})}"
+                                   th:text="${cs.categoryName}"></a>
+                            </td>
+                            <td>
+                                <span class="badge" th:classappend="${cs.flowType.badgeClass}" th:text="${cs.flowType.label}"></span>
+                            </td>
+                            <td class="text-center m3-num" th:text="${cs.taskCount}">0</td>
+                            <td class="text-end fw-semibold m3-num"
+                                th:text="${#numbers.formatDecimal(cs.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                            <td class="text-end text-muted m3-num"
+                                th:text="${#numbers.formatDecimal(cs.budgetAllocation, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(summary.categoryStats)}">
+                            <td colspan="5" class="text-center text-muted py-4">Không có dữ liệu thống kê.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtered Tasks Table -->
+    <div class="m3-card p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h5 class="fw-bold mb-0">Danh sách nhiệm vụ tài chính theo bộ lọc</h5>
+            <a class="m3-btn-text m3-btn-sm" th:href="@{/tasks}">Quản lý tất cả Tasks →</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table m3-table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Nhiệm vụ</th>
+                    <th>Danh mục</th>
+                    <th>Ngày hạn</th>
+                    <th class="text-end">Số tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Minh chứng</th>
+                    <th class="text-end">Chi tiết</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${summary.filteredTasks}">
+                    <td><code th:text="${t.taskCode}"></code></td>
+                    <td>
+                        <a class="fw-semibold text-decoration-none"
+                           style="color: var(--md-sys-color-on-surface);"
+                           th:href="@{/tasks/{id}(id=${t.taskId})}"
+                           th:text="${t.title}"></a>
+                    </td>
+                    <td>
+                        <span class="m3-color-dot me-1" th:style="'background:' + ${t.category.colorHex}"></span>
+                        <span th:text="${t.category.categoryName}"></span>
+                    </td>
+                    <td class="m3-num" th:text="${#temporals.format(t.dueDate, 'dd/MM/yyyy')}"></td>
+                    <td class="text-end fw-bold m3-num"
+                        th:classappend="${t.transactionType.name() == 'INCOME' ? 'text-success' : 'text-danger'}"
+                        th:text="(${t.transactionType.name() == 'INCOME' ? '+ ' : '- '}) + ${#numbers.formatDecimal(t.amount, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                    <td><span class="badge" th:classappend="${t.status.badgeClass}" th:text="${t.status.label}"></span></td>
+                    <td>
+                        <span class="badge bg-success-subtle" th:if="${t.proofImagePath != null}">
+                            <span class="material-symbols-rounded" style="font-size: 14px;" aria-hidden="true">image</span>
+                            <span>Có ảnh</span>
+                        </span>
+                        <span class="text-muted small" th:if="${t.proofImagePath == null}">Chưa có</span>
+                    </td>
+                    <td class="text-end">
+                        <a class="m3-btn-tonal m3-btn-sm" th:href="@{/tasks/{id}(id=${t.taskId})}">Xem</a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(summary.filteredTasks)}">
+                    <td colspan="8" class="text-center text-muted py-4">Không có nhiệm vụ nào trong khoảng thời gian đã chọn.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<th:block layout:fragment="scripts">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script th:inline="javascript">
+        const expenseLabels = /*[[${expenseLabels}]]*/ [];
+        const expenseValues = /*[[${expenseValues}]]*/ [];
+        const expenseColors = /*[[${expenseColors}]]*/ [];
+
+        const allCatLabels = /*[[${allCatLabels}]]*/ [];
+        const allCatValues = /*[[${allCatValues}]]*/ [];
+        const allCatColors = /*[[${allCatColors}]]*/ [];
+
+        const vndFmt = (v) => new Intl.NumberFormat('vi-VN').format(v) + ' đ';
+
+        if (typeof Chart !== 'undefined') {
+            Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
+            Chart.defaults.color = '#2B2D2F';
+        }
+
+        const expCanvas = document.getElementById('expenseDoughnutChart');
+        if (expCanvas && expenseLabels.length > 0 && typeof Chart !== 'undefined') {
+            new Chart(expCanvas, {
+                type: 'doughnut',
+                data: {
+                    labels: expenseLabels,
+                    datasets: [{
+                        data: expenseValues,
+                        backgroundColor: expenseColors,
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '66%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${vndFmt(ctx.raw)}` } }
+                    }
+                }
+            });
+        }
+
+        const barCanvas = document.getElementById('categoryBarChart');
+        if (barCanvas && allCatLabels.length > 0 && typeof Chart !== 'undefined') {
+            new Chart(barCanvas, {
+                type: 'bar',
+                data: {
+                    labels: allCatLabels,
+                    datasets: [{
+                        label: 'Tổng tiền (VNĐ)',
+                        data: allCatValues,
+                        backgroundColor: allCatColors,
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: (ctx) => vndFmt(ctx.raw) } }
+                    },
+                    scales: {
+                        y: { ticks: { callback: (val) => vndFmt(val) } }
+                    }
+                }
+            });
+        }
+    </script>
+</th:block>
+</body>
+</html>

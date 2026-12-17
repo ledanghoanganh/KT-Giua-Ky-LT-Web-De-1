@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title th:text="${task.title}">Chi tiết nhiệm vụ</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <a class="m3-btn-text" th:href="@{/tasks}">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+            <span>Quay lại danh sách nhiệm vụ</span>
+        </a>
+        <div class="d-flex gap-2">
+            <a class="m3-btn-outlined m3-btn-sm" th:href="@{/tasks/{id}/edit(id=${task.taskId})}">
+                <span class="material-symbols-rounded" aria-hidden="true">edit</span>
+                <span>Chỉnh sửa</span>
+            </a>
+            <form method="post" th:action="@{/tasks/{id}/delete(id=${task.taskId})}"
+                  onsubmit="return confirm('Bạn chắc chắn muốn xóa nhiệm vụ này?');">
+                <button type="submit" class="m3-btn-danger-tonal m3-btn-sm">
+                    <span class="material-symbols-rounded" aria-hidden="true">delete</span>
+                    <span>Xóa nhiệm vụ</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="row g-4">
+        <!-- Left: Task Info -->
+        <div class="col-lg-6">
+            <div class="m3-card p-4 h-100">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <span class="badge" th:classappend="${task.transactionType.badgeClass}"
+                          th:text="${task.transactionType.label}"></span>
+                    <code th:text="${task.taskCode}"></code>
+                </div>
+                <h2 class="fw-bold mb-3" th:text="${task.title}"></h2>
+
+                <div class="m3-card-tonal p-3 mb-4 d-flex justify-content-between align-items-center">
+                    <span class="text-muted fw-semibold">Số tiền giao dịch</span>
+                    <span class="fs-3 fw-bold m3-num"
+                          th:classappend="${task.transactionType.name() == 'INCOME' ? 'text-success' : 'text-danger'}"
+                          th:text="${#numbers.formatDecimal(task.amount, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></span>
+                </div>
+
+                <dl class="row mb-4">
+                    <dt class="col-sm-4 text-muted">Danh mục</dt>
+                    <dd class="col-sm-8">
+                        <span class="m3-color-dot me-1" th:style="'background:' + ${task.category.colorHex}"></span>
+                        <a class="text-decoration-none fw-semibold"
+                           style="color: var(--md-sys-color-primary);"
+                           th:href="@{/categories/{id}(id=${task.category.categoryId})}"
+                           th:text="${task.category.categoryName}"></a>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Trạng thái</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge" th:classappend="${task.status.badgeClass}" th:text="${task.status.label}"></span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Độ ưu tiên</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge" th:classappend="${task.priority.badgeClass}" th:text="${task.priority.label}"></span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted">Ngày hạn</dt>
+                    <dd class="col-sm-8 m3-num" th:text="${#temporals.format(task.dueDate, 'dd/MM/yyyy')}"></dd>
+
+                    <dt class="col-sm-4 text-muted">Ngày hoàn thành</dt>
+                    <dd class="col-sm-8 m3-num"
+                        th:text="${task.completedDate != null ? #temporals.format(task.completedDate, 'dd/MM/yyyy') : 'Chưa hoàn thành'}"></dd>
+
+                    <dt class="col-sm-4 text-muted">Ví / Tài khoản</dt>
+                    <dd class="col-sm-8" th:text="${task.wallet != null ? task.wallet.walletName : 'Không chỉ định'}"></dd>
+
+                    <dt class="col-sm-4 text-muted">Phương thức</dt>
+                    <dd class="col-sm-8" th:text="${task.paymentMethod != null and !task.paymentMethod.isBlank() ? task.paymentMethod : 'Chưa cập nhật'}"></dd>
+                </dl>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold">Mô tả chi tiết</h6>
+                    <p class="text-muted mb-0"
+                       th:text="${task.description != null and !task.description.isBlank() ? task.description : 'Không có mô tả thêm.'}"></p>
+                </div>
+
+                <!-- Quick Status Update -->
+                <form class="border-top pt-3 d-flex flex-wrap gap-2 align-items-center"
+                      method="post" th:action="@{/tasks/{id}/status(id=${task.taskId})}">
+                    <label for="quickStatusSelect" class="small fw-semibold text-muted me-2">Cập nhật nhanh trạng thái:</label>
+                    <select id="quickStatusSelect" class="form-select form-select-sm w-auto" name="status">
+                        <option th:each="s : ${statuses}"
+                                th:value="${s.name()}"
+                                th:text="${s.label}"
+                                th:selected="${s == task.status}"></option>
+                    </select>
+                    <button type="submit" class="m3-btn-filled m3-btn-sm">Cập nhật</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Proof Image (Câu 4) -->
+        <div class="col-lg-6">
+            <div class="m3-card p-4 h-100">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="m3-icon-badge m3-icon-primary" aria-hidden="true">
+                            <span class="material-symbols-rounded m3-icon-filled">receipt_long</span>
+                        </span>
+                        <div>
+                            <h5 class="fw-bold mb-0">Hình minh chứng nhiệm vụ</h5>
+                            <small class="text-muted">Biên lai chuyển tiền / hóa đơn lưu trên thư mục web</small>
+                        </div>
+                    </div>
+                    <a th:if="${task.proofImagePath != null}"
+                       th:href="@{${task.proofImagePath}}"
+                       target="_blank"
+                       class="m3-btn-outlined m3-btn-sm">
+                        <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+                        <span>Mở ảnh gốc</span>
+                    </a>
+                </div>
+
+                <div class="m3-proof-frame mb-3" th:if="${task.proofImagePath != null}">
+                    <img class="m3-proof-img" th:src="@{${task.proofImagePath}}" th:alt="'Minh chứng ' + ${task.title}">
+                    <div class="mt-2 small text-muted" th:if="${task.proofNote != null and !task.proofNote.isBlank()}">
+                        <span th:text="${task.proofNote}"></span>
+                    </div>
+                    <div class="mt-1 small font-monospace text-muted" th:text="'Đường dẫn web: ' + ${task.proofImagePath}"></div>
+                </div>
+
+                <div class="m3-proof-frame py-5 mb-3" th:if="${task.proofImagePath == null}">
+                    <span class="material-symbols-rounded text-muted" style="font-size: 48px;" aria-hidden="true">image</span>
+                    <p class="text-muted mt-2 mb-0">Nhiệm vụ này chưa có hình minh chứng. Hãy tải lên biên lai ở biểu mẫu bên dưới.</p>
+                </div>
+
+                <form method="post" th:action="@{/tasks/{id}/proof(id=${task.taskId})}" enctype="multipart/form-data"
+                      class="border-top pt-3">
+                    <h6 class="fw-bold mb-2">Tải lên / Thay thế hình minh chứng</h6>
+                    <div class="mb-2">
+                        <input type="file" class="form-control" name="proofFile" accept="image/*" required aria-label="Chọn tệp hình minh chứng">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="proofNote"
+                               th:value="${task.proofNote}"
+                               placeholder="Ghi chú minh chứng (VD: Biên lai chuyển tiền học phí HK1 2026-2027)">
+                    </div>
+                    <button type="submit" class="m3-btn-filled w-100">
+                        <span class="material-symbols-rounded" aria-hidden="true">cloud_upload</span>
+                        <span>Lưu minh chứng lên web</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

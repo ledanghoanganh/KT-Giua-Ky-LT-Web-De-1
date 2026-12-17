@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title th:text="${editMode ? 'Cập nhật nhiệm vụ' : 'Tạo nhiệm vụ mới'}">Nhiệm vụ tài chính</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="m3-eyebrow mb-1">Biểu mẫu nhiệm vụ</div>
+            <h2 class="fw-bold mb-1" th:text="${editMode ? 'Cập nhật nhiệm vụ tài chính' : 'Tạo nhiệm vụ tài chính mới'}"></h2>
+            <p class="text-muted mb-0">Điền thông tin khoản thu/chi và đính kèm hình minh chứng (nếu có)</p>
+        </div>
+        <a class="m3-btn-outlined" th:href="@{/tasks}">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+            <span>Quay lại</span>
+        </a>
+    </div>
+
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="m3-card p-4">
+        <form method="post"
+              th:action="${editMode} ? @{/tasks/{id}/edit(id=${taskForm.taskId})} : @{/tasks}"
+              th:object="${taskForm}"
+              enctype="multipart/form-data">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="tfCode" class="form-label fw-semibold">Mã nhiệm vụ</label>
+                    <input id="tfCode" type="text" class="form-control" th:field="*{taskCode}" placeholder="Để trống để tự tạo (FIN-2026-...)">
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('taskCode')}" th:errors="*{taskCode}"></div>
+                </div>
+                <div class="col-md-8">
+                    <label for="tfTitle" class="form-label fw-semibold">Tiêu đề nhiệm vụ *</label>
+                    <input id="tfTitle" type="text" class="form-control" th:field="*{title}" placeholder="Ví dụ: Đóng học phí HK1 năm học 2026-2027" required>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="tfCat" class="form-label fw-semibold">Danh mục *</label>
+                    <select id="tfCat" class="form-select" th:field="*{categoryId}" required>
+                        <option value="">-- Chọn danh mục --</option>
+                        <option th:each="c : ${categories}"
+                                th:value="${c.categoryId}"
+                                th:text="${c.categoryName + ' (' + c.flowType.label + ')'}"></option>
+                    </select>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></div>
+                </div>
+                <div class="col-md-4">
+                    <label for="tfType" class="form-label fw-semibold">Loại dòng tiền *</label>
+                    <select id="tfType" class="form-select" th:field="*{transactionType}" required>
+                        <option th:each="f : ${flowTypes}" th:value="${f.name()}" th:text="${f.label}"></option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="tfAmount" class="form-label fw-semibold">Số tiền (VNĐ) *</label>
+                    <input id="tfAmount" type="number" step="1000" min="0" class="form-control m3-num" th:field="*{amount}" required>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('amount')}" th:errors="*{amount}"></div>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="tfStatus" class="form-label fw-semibold">Trạng thái *</label>
+                    <select id="tfStatus" class="form-select" th:field="*{status}" required>
+                        <option th:each="s : ${statuses}" th:value="${s.name()}" th:text="${s.label}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="tfPriority" class="form-label fw-semibold">Mức độ ưu tiên *</label>
+                    <select id="tfPriority" class="form-select" th:field="*{priority}" required>
+                        <option th:each="p : ${priorities}" th:value="${p.name()}" th:text="${p.label}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="tfDue" class="form-label fw-semibold">Ngày hạn *</label>
+                    <input id="tfDue" type="date" class="form-control" th:field="*{dueDate}" required>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div>
+                </div>
+                <div class="col-md-3">
+                    <label for="tfDone" class="form-label fw-semibold">Ngày hoàn thành</label>
+                    <input id="tfDone" type="date" class="form-control" th:field="*{completedDate}">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="tfWallet" class="form-label fw-semibold">Ví / Tài khoản thực hiện</label>
+                    <select id="tfWallet" class="form-select" th:field="*{walletId}">
+                        <option value="">-- Không chỉ định --</option>
+                        <option th:each="w : ${wallets}" th:value="${w.walletId}" th:text="${w.walletName}"></option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="tfMethod" class="form-label fw-semibold">Phương thức thanh toán</label>
+                    <input id="tfMethod" type="text" class="form-control" th:field="*{paymentMethod}" placeholder="Chuyển khoản Vietcombank, Tiền mặt, MoMo...">
+                </div>
+
+                <div class="col-12">
+                    <label for="tfDesc" class="form-label fw-semibold">Mô tả chi tiết</label>
+                    <textarea id="tfDesc" class="form-control" rows="3" th:field="*{description}" placeholder="Ghi chú nội dung công việc tài chính..."></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="tfProof" class="form-label fw-semibold">Hình minh chứng (Biên lai / Hóa đơn)</label>
+                    <input id="tfProof" type="file" class="form-control" name="proofFile" accept="image/*">
+                    <div class="small text-muted mt-1" th:if="${taskForm.proofImagePath != null}">
+                        Đang có ảnh: <a th:href="@{${taskForm.proofImagePath}}" target="_blank" th:text="${taskForm.proofImagePath}"></a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label for="tfProofNote" class="form-label fw-semibold">Ghi chú minh chứng</label>
+                    <input id="tfProofNote" type="text" class="form-control" th:field="*{proofNote}" placeholder="Mã giao dịch hoặc ghi chú biên lai">
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <button type="submit" class="m3-btn-filled px-4">
+                    <span class="material-symbols-rounded" aria-hidden="true">save</span>
+                    <span th:text="${editMode ? 'Lưu cập nhật' : 'Tạo nhiệm vụ'}"></span>
+                </button>
+                <a class="m3-btn-text" th:href="@{/tasks}">Hủy bỏ</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

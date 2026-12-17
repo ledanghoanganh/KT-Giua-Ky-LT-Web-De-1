@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title th:text="${editMode ? 'Cập nhật danh mục' : 'Thêm danh mục mới'}">Danh mục</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <div class="m3-eyebrow mb-1">Biểu mẫu danh mục</div>
+            <h2 class="fw-bold mb-1" th:text="${editMode ? 'Cập nhật danh mục' : 'Thêm danh mục tài chính mới'}"></h2>
+            <p class="text-muted mb-0">Thiết lập mã danh mục, loại dòng tiền và định mức ngân sách</p>
+        </div>
+        <a class="m3-btn-outlined" th:href="@{/categories}">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+            <span>Quay lại</span>
+        </a>
+    </div>
+
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="m3-card p-4" style="max-width: 720px;">
+        <form method="post"
+              th:action="${editMode} ? @{/categories/{id}/edit(id=${categoryForm.categoryId})} : @{/categories}"
+              th:object="${categoryForm}">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="cfCode" class="form-label fw-semibold">Mã danh mục *</label>
+                    <input id="cfCode" type="text" class="form-control" th:field="*{categoryCode}" placeholder="VD: HOCPHI" required>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('categoryCode')}" th:errors="*{categoryCode}"></div>
+                </div>
+                <div class="col-md-8">
+                    <label for="cfName" class="form-label fw-semibold">Tên danh mục *</label>
+                    <input id="cfName" type="text" class="form-control" th:field="*{categoryName}" placeholder="VD: Học phí & Đào tạo" required>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('categoryName')}" th:errors="*{categoryName}"></div>
+                </div>
+                <div class="col-md-4">
+                    <label for="cfFlow" class="form-label fw-semibold">Loại dòng tiền *</label>
+                    <select id="cfFlow" class="form-select" th:field="*{flowType}" required>
+                        <option th:each="f : ${flowTypes}" th:value="${f.name()}" th:text="${f.label}"></option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label for="cfBudget" class="form-label fw-semibold">Định mức ngân sách (VNĐ) *</label>
+                    <input id="cfBudget" type="number" step="10000" min="0" class="form-control m3-num" th:field="*{budgetAllocation}" required>
+                    <div class="text-danger small mt-1" th:if="${#fields.hasErrors('budgetAllocation')}" th:errors="*{budgetAllocation}"></div>
+                </div>
+                <div class="col-md-3">
+                    <label for="cfColor" class="form-label fw-semibold">Màu nhận diện</label>
+                    <input id="cfColor" type="color" class="form-control form-control-color w-100" th:field="*{colorHex}">
+                </div>
+                <div class="col-12">
+                    <label for="cfDesc" class="form-label fw-semibold">Mô tả</label>
+                    <textarea id="cfDesc" class="form-control" rows="3" th:field="*{description}" placeholder="Mô tả phạm vi chi tiêu / thu nhập..."></textarea>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2">
+                <button type="submit" class="m3-btn-filled px-4">
+                    <span class="material-symbols-rounded" aria-hidden="true">save</span>
+                    <span th:text="${editMode ? 'Lưu cập nhật' : 'Tạo danh mục'}"></span>
+                </button>
+                <a class="m3-btn-text" th:href="@{/categories}">Hủy bỏ</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

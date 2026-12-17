@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user_layout}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <section class="m3-hero mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge bg-success-subtle mb-3">AnhFinManage · Đề số 1 · Quản lý Tài chính Cá nhân</span>
+                <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -0.025em;">
+                    Kiểm soát thu chi, nhiệm vụ tài chính &amp; chứng từ minh bạch
+                </h1>
+                <p class="lead text-secondary mb-4">
+                    Theo dõi dòng tiền cá nhân theo danh mục, lọc thống kê theo khoảng thời gian,
+                    lưu trữ hình ảnh biên lai chuyển tiền và quản lý toàn bộ nhiệm vụ tài chính trên một nền tảng.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="m3-btn-filled px-4" th:href="@{/login}">
+                        <span class="material-symbols-rounded" aria-hidden="true">login</span>
+                        <span>Đăng nhập ngay</span>
+                    </a>
+                    <a class="m3-btn-tonal px-4" th:href="@{/register}">
+                        <span class="material-symbols-rounded" aria-hidden="true">person_add</span>
+                        <span>Tạo tài khoản mới</span>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="m3-card p-4">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="m3-icon-badge m3-icon-primary" aria-hidden="true">
+                            <span class="material-symbols-rounded m3-icon-filled">key</span>
+                        </span>
+                        <h5 class="fw-bold mb-0">Tài khoản dùng thử</h5>
+                    </div>
+                    <p class="text-muted small mb-3">Đăng nhập nhanh để xem Dashboard, biểu đồ thống kê và biên lai mẫu:</p>
+                    <div class="m3-card-tonal p-3 mb-2">
+                        <div class="small text-muted">Tên đăng nhập</div>
+                        <div class="fw-bold font-monospace">hoanganh</div>
+                    </div>
+                    <div class="m3-card-tonal p-3">
+                        <div class="small text-muted">Mật khẩu</div>
+                        <div class="fw-bold font-monospace">123456</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-4">
+        <div class="col-md-4">
+            <div class="m3-kpi-card">
+                <div class="m3-icon-badge m3-icon-success mb-3" aria-hidden="true">
+                    <span class="material-symbols-rounded m3-icon-filled">monitoring</span>
+                </div>
+                <h5 class="fw-bold">Dashboard &amp; Lọc theo ngày</h5>
+                <p class="text-muted mb-0">Tổng hợp thu nhập, chi tiêu, số dư ví và biểu đồ trực quan theo khoảng thời gian tùy chọn.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="m3-kpi-card">
+                <div class="m3-icon-badge m3-icon-tertiary mb-3" aria-hidden="true">
+                    <span class="material-symbols-rounded m3-icon-filled">receipt_long</span>
+                </div>
+                <h5 class="fw-bold">Lưu hình minh chứng</h5>
+                <p class="text-muted mb-0">Mỗi nhiệm vụ tài chính như đóng học phí đều có thể đính kèm biên lai chuyển tiền trực tiếp lên web.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="m3-kpi-card">
+                <div class="m3-icon-badge m3-icon-warning mb-3" aria-hidden="true">
+                    <span class="material-symbols-rounded m3-icon-filled">checklist</span>
+                </div>
+                <h5 class="fw-bold">CRUD Tasks &amp; Category</h5>
+                <p class="text-muted mb-0">Tạo, xem, cập nhật, xóa kèm tìm kiếm đa điều kiện và phân trang rõ ràng cho Tasks và Category.</p>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
